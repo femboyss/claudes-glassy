@@ -607,6 +607,7 @@ def apply(name, reload_hypr=True):
         deep_set(cfg, ["appearance", "wallpaperTheming", "enableAppsAndShell"], True)
         deep_set(cfg, ["appearance", "wallpaperTheming", "enableTerminal"], True)
         deep_set(cfg, ["glassy", "mikuWallpaperOnStart"], False)
+        deep_set(cfg, ["glassy", "alyaWallpaperOnStart"], False)
         bg_t, content_t = glass_levels(0.9)
         deep_set(cfg, ["appearance", "transparency", "backgroundTransparency"], bg_t)
         deep_set(cfg, ["appearance", "transparency", "contentTransparency"], content_t)
@@ -655,8 +656,13 @@ def apply(name, reload_hypr=True):
     if name != "miku":
         # Miku-Wallpaper beim Start gehoert nur zum Miku-Theme
         deep_set(cfg, ["glassy", "mikuWallpaperOnStart"], False)
+    if name != "alya":
+        # Alya-Wallpaper beim Start gehoert nur zum Alya-Theme
+        deep_set(cfg, ["glassy", "alyaWallpaperOnStart"], False)
     alya_fetch = False
     if name == "alya":
+        if previous != "alya":
+            deep_set(cfg, ["glassy", "alyaWallpaperOnStart"], True)
         cur_wall = deep_get(cfg, ["background", "wallpaperPath"], "") or ""
         alya_wall = find_alya_wallpaper()
         if alya_wall and "alya" not in os.path.basename(cur_wall).lower():

@@ -86,6 +86,9 @@ Singleton {
                 property bool mikuWallpaperOnStart: false // bei jedem Hyprland-Start neues Miku-Wallpaper (wallhaven.cc)
                 property string mikuResolution: "auto" // "auto" = groesster Monitor, sonst z.B. "1920x1080"
                 property int mikuKeep: 15 // so viele alte Miku-Wallpaper behalten
+                property bool alyaWallpaperOnStart: false // bei jedem Hyprland-Start neues Alya-Wallpaper (wallhaven.cc)
+                property string alyaResolution: "auto" // "auto" = groesster Monitor, sonst z.B. "1920x1080"
+                property int alyaKeep: 15 // so viele alte Alya-Wallpaper behalten
                 property bool autoIdle: true // hypridle: nach 10 min sperren, nach 12 min Bildschirme aus
                 property bool qtApps: true // Dolphin, Kate, Ark ...: Theme-Farben + durchsichtiger Darkly-Stil
                 property bool borderAnimation: false // rotierender Rahmen-Verlauf (kostet GPU bei hoher Hz-Zahl)

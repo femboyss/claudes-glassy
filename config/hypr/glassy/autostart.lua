@@ -29,6 +29,7 @@ hl.on("hyprland.start", function()
 
     -- claudes-glassy: neues Miku-Wallpaper (nur wenn SUPER+I -> Glassy -> Miku-Wallpaper an ist)
     hl.exec_cmd("sleep 3 && " .. HOME .. "/.local/bin/glassy --miku-wall --startup")
+    hl.exec_cmd("sleep 3 && " .. HOME .. "/.local/bin/glassy --alya-wall --startup")
 
     -- claudes-glassy: Update-Benachrichtigung (SUPER+I -> Glassy)
     hl.exec_cmd(HOME .. "/.local/bin/glassy --watch")
