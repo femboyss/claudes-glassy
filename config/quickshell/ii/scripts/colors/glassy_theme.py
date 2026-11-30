@@ -655,11 +655,14 @@ def apply(name, reload_hypr=True):
     if name != "miku":
         # Miku-Wallpaper beim Start gehoert nur zum Miku-Theme
         deep_set(cfg, ["glassy", "mikuWallpaperOnStart"], False)
+    alya_fetch = False
     if name == "alya":
         cur_wall = deep_get(cfg, ["background", "wallpaperPath"], "") or ""
         alya_wall = find_alya_wallpaper()
         if alya_wall and "alya" not in os.path.basename(cur_wall).lower():
             deep_set(cfg, ["background", "wallpaperPath"], alya_wall)
+        # kein lokales Alya-Bild vorhanden -> echte Alya-Wallpapers von wallhaven holen
+        alya_fetch = not alya_wall and "alya" not in os.path.basename(cur_wall).lower()
     colors = m3_from_palette(t)
     term = term_from_palette(t)
 
@@ -701,6 +704,11 @@ def apply(name, reload_hypr=True):
         miku = os.path.join(SCRIPT_DIR, "random", "random_miku_wall.sh")
         if os.path.exists(miku):
             subprocess.Popen(["bash", miku], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True)
+    if alya_fetch:
+        alya = os.path.join(SCRIPT_DIR, "random", "random_alya_wall.sh")
+        if os.path.exists(alya):
+            subprocess.Popen(["bash", alya], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                              start_new_session=True)
     print(f"Theme: {t['label']}")
     return 0

@@ -16,6 +16,7 @@
 #    glassy --theme       Themes anzeigen   (glassy --theme catppuccin: Theme setzen,
 #                         glassy --theme material: Farben aus dem Wallpaper)
 #    glassy --miku-wall   neues Hatsune-Miku-Wallpaper in deiner Aufloesung (--startup: nur wenn eingeschaltet)
+#    glassy --alya-wall   neues Alya-Wallpaper von wallhaven in deiner Aufloesung
 #    glassy --miku-res    Aufloesung fuer Miku-Wallpaper (glassy --miku-res 1920x1080, ohne Wert: auto)
 #    glassy --miku-start  Miku-Wallpaper bei jedem Start an/aus
 #    glassy --idle [on|off]  automatisch sperren + Bildschirm aus (hypridle) an/aus
@@ -302,6 +303,7 @@ fix_venv() {   # Python-Umgebung fuer Material You / Farb-Erzeugung neu bauen
 }
 
 MIKU_SH="$HOME/.config/quickshell/ii/scripts/colors/random/random_miku_wall.sh"
+ALYA_SH="$HOME/.config/quickshell/ii/scripts/colors/random/random_alya_wall.sh"
 
 set_glassy() {   # $1 = Schluessel, $2 = JSON-Wert
     local tmp; tmp="$(mktemp)"
@@ -412,6 +414,7 @@ case "${1:---help}" in
     --idle|idle)          shift; idle_set "${1:-}" ;;
     --idle-start)         idle_start ;;
     --miku-wall|miku-wall) shift; bash "$MIKU_SH" "$@" ;;
+    --alya-wall|alya-wall) shift; bash "$ALYA_SH" "$@" ;;
     --miku-res|miku-res)  shift; miku_res "${1:-auto}" ;;
     --miku-start|miku-start) miku_start ;;
     --fix-venv|fix-venv)  fix_venv ;;
