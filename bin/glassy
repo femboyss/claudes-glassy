@@ -17,6 +17,8 @@
 #                         glassy --theme material: Farben aus dem Wallpaper)
 #    glassy --miku-wall   neues Hatsune-Miku-Wallpaper in deiner Aufloesung (--startup: nur wenn eingeschaltet)
 #    glassy --alya-wall   neues Alya-Wallpaper von wallhaven in deiner Aufloesung
+#    glassy --alya-res    Aufloesung fuer Alya-Wallpaper (glassy --alya-res 1920x1080, ohne Wert: auto)
+#    glassy --alya-start  Alya-Wallpaper bei jedem Start an/aus
 #    glassy --miku-res    Aufloesung fuer Miku-Wallpaper (glassy --miku-res 1920x1080, ohne Wert: auto)
 #    glassy --miku-start  Miku-Wallpaper bei jedem Start an/aus
 #    glassy --idle [on|off]  automatisch sperren + Bildschirm aus (hypridle) an/aus
@@ -327,6 +329,23 @@ miku_start() {
     c_ok "Neues Miku-Wallpaper bei jedem Start: $( [ "$new" = true ] && echo an || echo aus)"
 }
 
+alya_res() {
+    local r="${1:-auto}"
+    if [ "$r" != auto ] && ! [[ "$r" =~ ^[0-9]+x[0-9]+$ ]]; then
+        c_err "Format: BREITExHOEHE, z.B. 1920x1080 (oder auto)"; return 1
+    fi
+    set_glassy alyaResolution "\"$r\""
+    c_ok "Alya-Wallpaper-Aufloesung: $r"
+}
+
+alya_start() {
+    local now new
+    now="$(jq -r '.glassy.alyaWallpaperOnStart // false' "$SHELL_CONFIG" 2>/dev/null)"
+    [ "$now" = true ] && new=false || new=true
+    set_glassy alyaWallpaperOnStart "$new"
+    c_ok "Neues Alya-Wallpaper bei jedem Start: $( [ "$new" = true ] && echo an || echo aus)"
+}
+
 # hypridle (nach 10 min sperren, nach 12 min Bildschirme aus) nur wenn glassy.autoIdle an ist
 idle_enabled() {
     [ "$(jq -r '.glassy.autoIdle // true' "$SHELL_CONFIG" 2>/dev/null)" != false ]
@@ -415,6 +434,8 @@ case "${1:---help}" in
     --idle-start)         idle_start ;;
     --miku-wall|miku-wall) shift; bash "$MIKU_SH" "$@" ;;
     --alya-wall|alya-wall) shift; bash "$ALYA_SH" "$@" ;;
+    --alya-res|alya-res)  shift; alya_res "${1:-auto}" ;;
+    --alya-start|alya-start) alya_start ;;
     --miku-res|miku-res)  shift; miku_res "${1:-auto}" ;;
     --miku-start|miku-start) miku_start ;;
     --fix-venv|fix-venv)  fix_venv ;;

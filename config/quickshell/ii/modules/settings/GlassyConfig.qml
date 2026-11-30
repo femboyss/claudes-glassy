@@ -176,6 +176,40 @@ ContentPage {
             }
         }
 
+        ContentSubsection {
+            visible: Config.options.glassy.theme === "alya"
+            title: Translation.tr("Alya wallpaper")
+
+            StyledText {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                color: Appearance.colors.colSubtext
+                text: Translation.tr("Fetches a random Alya wallpaper from wallhaven.cc (SFW only) on every start, in exactly your screen resolution - no up- or downscaling. Turned on automatically with the Alya theme.")
+            }
+
+            ConfigSwitch {
+                buttonIcon: "wallpaper_slideshow"
+                text: Translation.tr("New Alya wallpaper on every start")
+                checked: Config.options.glassy.alyaWallpaperOnStart
+                onCheckedChanged: Config.options.glassy.alyaWallpaperOnStart = checked
+            }
+
+            MaterialTextArea {
+                Layout.fillWidth: true
+                placeholderText: Translation.tr("Resolution: auto or e.g. 1920x1080")
+                text: Config.options.glassy.alyaResolution
+                wrapMode: TextEdit.NoWrap
+                onTextChanged: Config.options.glassy.alyaResolution = text.trim().length > 0 ? text.trim() : "auto"
+            }
+
+            RippleButtonWithIcon {
+                Layout.fillWidth: true
+                materialIcon: "shuffle"
+                mainText: Translation.tr("New Alya wallpaper now")
+                onClicked: Quickshell.execDetached([page.glassyBin, "--alya-wall"])
+            }
+        }
+
 
         StyledText {
             visible: page.status.length > 0
